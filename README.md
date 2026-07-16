@@ -2,7 +2,7 @@
 
 跨平台（macOS / Windows）的 ChatGPT 与 Codex 桌面客户端极速换肤管理器。通过非侵入式的调试技术，为您的 AI 编写面板注入无限张力与个性化美学。
 
-* **我的开源项目已链接认可 LINUX DO 社区：** 是
+本项目已链接认可 [LINUX DO](https://linux.do) 社区。
 
 ---
 
