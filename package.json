@@ -1,0 +1,66 @@
+{
+  "name": "chatgpt-skin-manager",
+  "version": "1.0.0",
+  "description": "ChatGPT 皮肤管理 - Cross-platform Codex/ChatGPT desktop skin manager",
+  "main": "electron/main.js",
+  "author": "codex-t",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder -p never",
+    "dist:mac": "electron-builder --mac -p never",
+    "dist:win": "electron-builder --win --x64 -p never"
+  },
+  "build": {
+    "appId": "com.chatgpt.skinmanager",
+    "productName": "ChatGPT皮肤管理",
+    "publish": null,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "engine/**/*",
+      "src/**/*",
+      "skins/**/*",
+      "logo.png",
+      "package.json",
+      "node_modules/adm-zip/**/*"
+    ],
+    "asarUnpack": [
+      "skins/**/*",
+      "engine/**/*",
+      "node_modules/ws/**/*"
+    ],
+    "icon": "logo.png",
+    "mac": {
+      "category": "public.app-category.utilities",
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "icon": "logo.png"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "logo.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "dependencies": {
+    "adm-zip": "^0.6.0",
+    "ws": "^8.21.1"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "cyberpunk",
+  "name": "赛博朋克 · 霓虹深空",
+  "nameEn": "Cyberpunk Neon Void",
+  "description": "赛博朋克未来霓虹雨夜，粉青流光溢彩与悬廊极客少女大画",
+  "tags": ["科幻", "赛博朋克", "霓虹", "亮色"],
+  "previewGradient": "linear-gradient(135deg, #f9f7fc 0%, #ff007f 50%, #00f0ff 100%)",
+  "accent": "#FF007F",
+  "port": 9335,
+  "assets": {
+    "css": "assets/cyberpunk-skin.css",
+    "inject": "assets/renderer-inject.js",
+    "art": "assets/cyberpunk-reference.png",
+    "artMime": "image/png"
+  },
+  "markers": {
+    "rootClass": "codex-cyberpunk-skin",
+    "homeClass": "cyberpunk-home",
+    "styleId": "codex-cyberpunk-skin-style",
+    "chromeId": "codex-cyberpunk-skin-chrome",
+    "stateKey": "__CODEX_CYBERPUNK_SKIN_STATE__",
+    "disabledKey": "__CODEX_CYBERPUNK_SKIN_DISABLED__",
+    "artVar": "--cyberpunk-art"
+  },
+  "desktopTheme": {
+    "appearanceTheme": "light",
+    "appearanceLightCodeThemeId": "codex",
+    "appearanceLightChromeTheme": "{ accent = \"#FF007F\", contrast = 62, fonts = { code = \"SF Mono\", ui = \"PingFang SC\" }, ink = \"#1f152d\", opaqueWindows = true, semanticColors = { diffAdded = \"#bbf7d0\", diffRemoved = \"#fecaca\", skill = \"#a855f7\" }, surface = \"#f9f7fc\" }"
+  }
+}

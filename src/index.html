@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ChatGPT皮肤管理</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <img class="logo" src="../logo.png" alt="logo" draggable="false" />
+        <div>
+          <h1>ChatGPT皮肤管理</h1>
+          <p class="sub">一键换肤，随时还原</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btnHelp" class="ghost">使用说明</button>
+        <button id="btnChooseApp" class="ghost">指定客户端</button>
+        <button id="btnImport" class="ghost">导入皮肤</button>
+        <button id="btnWallpaper" class="primary">设计壁纸</button>
+        <button id="btnRefresh" class="ghost">刷新</button>
+        <button id="btnRestore" class="danger">完全还原</button>
+      </div>
+    </header>
+
+    <section class="status-bar" id="statusBar">
+      <div class="pill" id="pillCodex">检测中…</div>
+      <div class="pill" id="pillActive">当前皮肤：无</div>
+    </section>
+
+    <main>
+      <div class="grid" id="skinGrid"></div>
+    </main>
+
+    <footer>
+      <label class="check">
+        <input type="checkbox" id="chkRestart" checked />
+        换肤时如需重启应用，自动帮我重启
+      </label>
+    </footer>
+
+    <div class="modal" id="helpModal" hidden>
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2>使用说明</h2>
+          <button class="ghost" id="btnHelpClose">关闭</button>
+        </div>
+        <div class="modal-body">
+          <h3>基本操作</h3>
+          <ul>
+            <li><b>换肤</b>：点卡片「使用此皮肤」</li>
+            <li><b>导入</b>：选择 <code>.cgskin</code> / <code>.zip</code> 皮肤包</li>
+            <li><b>导出</b>：卡片上点「导出」分享给别人</li>
+            <li><b>还原</b>：恢复官方界面并自动重开 ChatGPT</li>
+          </ul>
+
+          <h3>导入安全</h3>
+          <p>皮肤包可含脚本，会在 ChatGPT 界面执行。导入时会弹出警告并显示脚本哈希；请只导入可信来源。</p>
+
+          <h3>小提示</h3>
+          <ul>
+            <li>需已安装 ChatGPT / Codex 桌面版</li>
+            <li>若提示未安装，可点「指定客户端」手动选择 exe</li>
+            <li>Microsoft Store 版也会自动识别</li>
+            <li>不修改官方安装包，可随时还原</li>
+            <li>同时只建议启用一套皮肤</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="wallpaperModal" hidden>
+      <div class="modal-card wallpaper-editor">
+        <div class="modal-head"><div><h2>设计主题</h2><p class="modal-kicker">壁纸、颜色、字体和界面细节都可以自定义</p></div><button class="ghost" id="btnWallpaperClose">关闭</button></div>
+        <form id="wallpaperForm" class="wallpaper-form">
+          <label>基于现有主题<select id="wallpaperBase" required></select></label>
+          <div class="image-drop" id="imageDrop"><button type="button" class="ghost" id="btnChooseWallpaper">选择壁纸</button><span id="wallpaperFileName">支持 PNG、JPG、WebP，最大 50 MB</span></div>
+          <input type="hidden" id="wallpaperPath" />
+          <label>主题名称<input id="wallpaperName" maxlength="80" placeholder="例如：白月魁 · 归尘" required /></label>
+          <div class="editor-grid">
+            <label>主色<input id="themeAccent" type="color" value="#8b7cff" /></label>
+            <label>页面底色<input id="themeBackground" type="color" value="#f7f8fc" /></label>
+            <label>文字颜色<input id="themeText" type="color" value="#202536" /></label>
+            <label>面板颜色<input id="themePanel" type="color" value="#ffffff" /></label>
+            <label>字体<select id="themeFont"><option value="system">系统默认</option><option value="sans">现代无衬线</option><option value="serif">宋体 / 衬线</option><option value="mono">等宽字体</option></select></label>
+            <label>圆角<select id="themeRadius"><option value="0">直角</option><option value="8">小</option><option value="16" selected>标准</option><option value="26">圆润</option></select></label>
+            <label>图片适配<select id="wallpaperFit"><option value="cover">铺满（可能裁切）</option><option value="contain">完整显示</option></select></label>
+            <label>主体位置<select id="wallpaperPosition"><option value="right center">右侧</option><option value="center center">居中</option><option value="left center">左侧</option></select></label>
+          </div>
+          <label class="range-label">壁纸暗度 <input id="themeOverlay" type="range" min="0" max="70" value="12" /><output id="themeOverlayValue">12%</output></label>
+          <label class="range-label">面板透明度 <input id="themeOpacity" type="range" min="55" max="100" value="92" /><output id="themeOpacityValue">92%</output></label>
+          <div class="form-actions"><button type="button" class="ghost" id="btnWallpaperCancel">取消</button><button type="submit" class="primary">生成主题</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" hidden></div>
+    <div class="overlay" id="overlay" hidden>
+      <div class="spinner"></div>
+      <p id="overlayText">处理中…</p>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
