@@ -4,6 +4,14 @@
 
 本项目已链接认可 [LINUX DO](https://linux.do) 社区。
 
+## 📸 界面预览
+
+### 皮肤管理器主界面
+![皮肤管理器主界面](docs/images/main_screenshot.png)
+
+### 赛博朋克主题换肤效果
+![赛博朋克主题换肤效果](docs/images/preview_screenshot.png)
+
 ---
 
 ## ✨ 功能亮点
